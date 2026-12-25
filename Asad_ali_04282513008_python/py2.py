@@ -1,107 +1,304 @@
-list = [3,5,88,90,12,45]
-for i in range(len(list)):
-    list.pop(0)
-    print(list)
+# """Linked lists"""
 
-#array
-from array import array
-#array_input = [int(x) for x in input("enter array elements:").strip().split(' ')]
-#print()
-#print("the input list is:" ,array_input)
-#print()
-#array2 = array('i',array_input)
-#print(array2)
-#print()
-my_array = array ('i',[2,3,5,5,6,77])
-print('display the array: ', my_array)
-print()
-print('elements of array :', end=" ")
-print()
-for i in my_array:
-    print(i, end = " ")
-for i in range(0,4):
-    print(my_array[i], end = " ")
-print()
-#insertion 
-my_array.insert(3,100)
-print("array after insertion :", my_array)
+# class Node:
+#     def __init__(self, data):
+#         self.data = data
+#         self.next = None
 
-print("accessing elements of array:", my_array[0])
-first =my_array.index(5)
-print("first occurence :", first)
-second = my_array.index(5, first +1)
-print("second occurrence:", second) 
-my_array[3] = 1000
-print("after update array is :", my_array)
+# class Linkedlist:
+#     def __init__(self):
+#         self.head = None
+#     def printlist(self):
+#         current = self.head
+#         while current:
+#             print(current.data)
+#             current= current.next
+#     def size(self):
+#         count = 0
+#         current = self.head
+#         while current:
+#             count+=1
+#             current= current.next
+#         print(count," is size of list")
+#     def search(self, key):
+#         current = self.head
+#         while current:
+#             if current.data == key:
+#                 print(key, " is at ", current)
+#                 return
+#             current= current.next
+#         print(key , " is not present in the list")      
+#     def push(self,newdata):
+#         newnode= Node(newdata)
+#         newnode.next = self.head
+#         self.head = newnode  
+#     def insertafter(self, prevnode, newdata):
+#         if prevnode is None:
+#             print("enter the correct node")
+#             return
+#         newnode = Node(newdata)
+#         newnode.next = prevnode.next
+#         prevnode.next = newnode
 
-my_array.pop(0)
-print("array after popping:", my_array)
+#     def append(self, newdata):
+#         newnode= Node(newdata)
+#         if self.head is None:
+#             self.head = newnode
+#             return
+#         current= self.head
+#         while current.next:
+#             current= current.next
+#         current.next = newnode
+    
+#     def deletebynode(self,key):    
+#         if self.head is None:
+#             print("list is empty")
+#             return
+#         current= self.head
+#         if key == current.data:
+#             self.head = current.next
+#             return
+#         prev= None
+#         while current:
+#             if current.data== key:
+#                 prev.next=current.next
+#                 return
+#             prev=current
+#             current=current.next
+#         print("value is not found in the list")
+#     def deletebyposition(self,position):
+#         if self.head == None:
+#             print("list is empty")
+#             return
+#         if position < 0:
+#             print("Invalid position")
+#             return
+        
+#         current = self.head
+#         if position == 0:
+#             self.head= current.next
+#             current= None
+#             return
+#         for i in range(position-1):
+#             current= current.next
+#             if current is None:
+#                 print("list is not complete")
+#                 return
+#         if current.next is None:
+#             print("list is not complete")
+#             return
+#         current.next = current.next.next
 
-my_array.remove(77)
-print("array after removing is :", my_array)
 
-print("sliced array:", my_array[0:2])
+# llist= Linkedlist()    
+# first = Node(0)
+# second = Node(1)
+# third = Node(2)
+# llist.head = first
+# first.next=second
+# second.next = third
+# print(llist.head.data)
+# llist.push(-1)
+# llist.append(3)
+# llist.insertafter(llist.head.next,3)
+# llist.printlist()
+# llist.size()
+# llist.search(0)
+# llist.deletebynode(3)
+# llist.printlist()
+# llist.deletebyposition(2)
+# llist.printlist()
 
 
-#list
-List = []
-print("Blank List: ")
-print(List)
-List = [10, 20, 14]
-print("\nList of numbers: ")
-print(List)
 
-List = [1, 2, 'python', 4, 'for', 6, 'DataScence']
-print("\nList with Mixed Values: ")
-print(List)
+"""DLL"""
 
-print("the final list:", List)
+# class Node:
+#     def __init__(self,data):
+#         self.data = data
+#         self.next = None
+#         self.prev = None
+# class DLinkedlist:
+#     def __init__(self):
+#         self.head = None
+#         self.tail= None   
+#     def printforward(self):
+#         current= self.head
+#         while current:
+#             print(current.data)
+#             current= current.next
+#     def printbackward(self):
+#         current = self.tail
+#         while current:
+#             print(current.data)
+#             current = current.prev
+#     def push(self,newdata):
+#         newnode = Node(newdata)
+#         if self.head is None:
+#             self.head= newnode
+#             self.tail = newnode
+#             return
+#         self.head.prev = newnode
+#         newnode.next = self.head
+#         self.head= newnode
+#     def append(self, newdata):
+#         newnode= Node(newdata)
+#         if self.head is None:
+#             self.head= newnode
+#             self.tail=newnode
+#             return
+#         self.tail.next= newnode
+#         newnode.prev= self.tail
+#         self.tail= newnode
+#     def insertafter(self,prevnode,newdata):
+#         if prevnode is None:
+#             print("enter the correct node")
+#             return
+#         newnode=Node(newdata)
+#         newnode.next=prevnode.next
+#         newnode.prev=prevnode
+#         if prevnode.next is not None:
+#             prevnode.next.prev= newnode
+#         else:
+#             self.tail= newnode
+#         prevnode.next= newnode
+#     def insertbefore(self,node,newdata):
+#         if node is None:
+#             print("enter the correct node")
+#             return
+#         newnode= Node(newdata)
+#         newnode.next=node
+#         newnode.prev=node.prev
+#         if node.prev is not None:
+#             node.prev.next=newnode
+#         else:
+#             self.head = newnode
+#         node.prev=newnode
 
-#accessing 
-print(List[2])
+#     def deleteatfront(self):
+#         if self.head is None:
+#             print("the list is empty")
+#             return
+#         if self.head==self.tail:
+#             self.head=None
+#             self.tail=None
+#             return
+#         self.head=self.head.next
+#         self.head.prev= None
+#     def deleteatend(self):
+#         if self.head is None:
+#             print("list is empty")
+#             return
+#         if self.head==self.tail:
+#             self.head= None
+#             self.tail=None
+#             return
+#         self.tail= self.tail.prev
+#         self.tail.next= None
+#     def deleteatmiddle(self,current):
+#         if current is None:
+#             print("No value at this place")
+#             return
+#         if current.prev is not None:
+#             current.prev.next = current.next
+#         else:
+#             self.head = current.next
+#         if current.next is not None:
+#             current.next.prev = current.prev
+#         else:
+#             self.tail = current.prev
+#         current.next = None
+#         current.prev = None
 
-#negative idx
-print(List[-1],List[-3])
 
-#append
-List.append(1000)
-print("list after append" , List)
+# Dll = DLinkedlist()
+# first= Node(0)
+# second = Node(1)
+# third = Node(2)
+# Dll.head = first
+# first.next = second
+# second.prev = first
+# second.next = third
+# third.prev = second
+# Dll.tail = third
 
-List.append((7,45,66))
-print("list after 2nd append" , List)
+# Dll.printforward()
+# print("==========")
+# Dll.printbackward()
+# print("==========")
+# Dll.push(2)
+# Dll.printforward()
+# print("==========")
+# Dll.append(3)
+# Dll.printforward()
+# print("==========")
+# Dll.insertbefore(second, 5)
+# Dll.printforward()
+# print("==========")
+# Dll.insertafter(second, 6)
+# Dll.printforward()
+# print("==========")
+# Dll.deleteatfront()
+# Dll.printforward()
+# print("==========")
+# Dll.deleteatend()
+# Dll.printforward()
+# print("==========")
+# Dll.deleteatmiddle(second)
+# Dll.printforward()
+# print("==========")
 
-List.append([2,44,66,77])
-print("list after 3rd append" , List)
 
-#insert
-List.insert(8,'laraib')
+"""CLL"""
+# class Node:
+#     def __init__(self,data):
+#         self.data = data
+#         self.next= None
+# class CircularLL:
+#     def __init__(self):
+#         self.head = None
+#         self.tail= None
+#     def printCLL(self):
+#         current = self.head
+#         if current is None:
+#             print("list is empty")
+        
+#         while current:
+#             print(current.data)
+#             current= current.next
+#             if current == self.head:
+#                 break
+#     def add(self, data):
+#         newnode= Node(data)
+#         if self.head is None:
+#             self.head= newnode
+#             self.tail= newnode
+#             newnode.next = self.head
+#         else:
+#             self.tail.next =newnode
+#             self.tail = newnode
+#             self.tail.next= self.head
 
-#extend
-List.extend([3,'DSA','bioinformatics'])
-print("list after extend" , List)
-List.extend([3,56,90])
-print("list after extend" , List)
+#     def delete(self):
+#         if self.head is None:
+#             print("list is empty")
+#             return
+#         if self.head == self.tail:
+#             self.head = None
+#             self.tail = None
+#             return
+#         self.head = self.head.next
+#         self.tail.next = self.head
 
-List.remove('bioinformatics')
-List.remove(1000)
-print("\nList after Removal of two elements: ")
-print(List)
+            
+# CLL= CircularLL()
+# CLL.add(0)
+# CLL.add(1)
+# CLL.add(2)
+# CLL.add(3)
+# CLL.add(4)
 
-List.pop()
-print("\nList after pop(): ")
-print(List)
+# CLL.printCLL()
+# CLL.delete()
+# CLL.printCLL()
 
-List.pop(3)
-print("\nList after pop(): ")
-print(List)
-
-Sliced_List = List[3:8]
-print("\nSlicing elements in a range 3-8: ")
-print(Sliced_List)
-Sliced_List = List[5:]
-print("\nElements sliced from 5th element till the end: ")
-print(Sliced_List)
-
-Sliced_List = List[::-1]
-print("Reverse List: ")
-print(Sliced_List)

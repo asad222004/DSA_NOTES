@@ -1,4 +1,3 @@
-"""Temporary Code Runner file intentionally left empty.
-
-The previous snippet referenced an undefined variable named ``arr``.
-"""
+llist.head = first
+# first.next=second
+# second.next = third
