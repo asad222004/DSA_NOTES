@@ -1120,68 +1120,164 @@ Binary Search||O(1)||O(log n)||O(log n)
 # print(root.right.data)
 
 
-from queue import Queue
-class tree:
+# from queue import Queue
+# class tree:
+#     def __init__(self, data):
+#         self.data = data
+#         self.left= None
+#         self.right=None
+
+#     def addLEFT(self,newdata):
+#         if self.left is None:
+#             self.left = tree(newdata)
+#         else:
+#             newnode= tree(newdata)
+#             newnode.left = self.left
+#             self.left = newnode
+    
+#     def preorder(self):
+#         print(self.data)
+#         if self.left:
+#             self.left.preorder()
+#         if self.right:
+#             self.right.preorder()
+#     def inorder(self):
+#         if self.left:
+#             self.left.inorder()
+#         print(self.data)
+#         if self.right:
+#             self.right.inorder()
+#     def postorder(self):
+#         if self.left:
+#             self.left.postorder()
+#         if self.right:
+#             self.right.postorder()
+#         print(self.data)
+#     def bfs(self):
+#         queue = Queue()
+#         queue.put(self)
+#         while not queue.empty():
+#             currentnode = queue.get()
+#             print(currentnode.data)
+#             if currentnode.left:
+#                 queue.put(currentnode.left)
+#             if currentnode.right:
+#                 queue.put(currentnode.right)
+
+#     def addRIGHT(self, newdata):
+#         if self.right is None:
+#             self.right = tree(newdata)
+#         else:
+#             newnode = tree(newdata)
+#             newnode.right = self.right
+#             self.right = newnode
+
+# root= tree(0)
+# root.addLEFT(1)
+# root.addRIGHT(4)
+# root.addLEFT(2)
+# # print(root.left.data)
+# # print(root.left.left.data)
+# tree.preorder(root)
+# print("============")
+# tree.inorder(root)
+# print("============")
+# tree.postorder(root)
+# print("============")
+# tree.bfs(root)
+
+
+class Node:
     def __init__(self, data):
         self.data = data
-        self.left= None
-        self.right=None
+        self.left = None
+        self.right = None
 
-    def addLEFT(self,newdata):
-        if self.left is None:
-            self.left = tree(newdata)
+class BinaryTree:
+    def __init__(self):
+        self.root = None
+    # Insert nodes level by level
+    def insert(self, data):
+        new_node = Node(data)
+        if self.root is None:
+            self.root = new_node
+            return
+        queue = [self.root]
+        while queue:
+            current = queue.pop(0)
+            if current.left is None:
+                current.left = new_node
+                return
+            else:
+                queue.append(current.left)
+
+            if current.right is None:
+                current.right = new_node
+                return
+            else:
+                queue.append(current.right)
+
+    # Display tree in level order
+    def display(self):
+        if self.root is None:
+            print("Tree is empty")
+            return
+        queue = [self.root]
+        while queue:
+            current = queue.pop(0)
+            print(current.data, end=" ")
+            if current.left:
+                queue.append(current.left)
+            if current.right:
+                queue.append(current.right)
+        print()
+
+    # Delete a node from normal Binary Tree
+    def delete(self, value):
+        if self.root is None:
+            print("Tree is empty")
+            return
+        queue = [self.root]
+        target = None
+        deepest = None
+        parent = None
+        while queue:
+            current = queue.pop(0)
+            if current.data == value:
+                target = current
+            if current.left:
+                parent = current
+                deepest = current.left
+                queue.append(current.left)
+            if current.right:
+                parent = current
+                deepest = current.right
+                queue.append(current.right)
+        if target is None:
+            print("Value not found")
+            return
+        # If only root exists
+        if deepest is None:
+            self.root = None
+            return
+        # Replace target data with deepest node data
+        target.data = deepest.data
+        # Delete deepest node from its original position
+        if parent.right == deepest:
+            parent.right = None
         else:
-            newnode= tree(newdata)
-            newnode.left = self.left
-            self.left = newnode
-    
-    def preorder(self):
-        print(self.data)
-        if self.left:
-            self.left.preorder()
-        if self.right:
-            self.right.preorder()
-    def inorder(self):
-        if self.left:
-            self.left.inorder()
-        print(self.data)
-        if self.right:
-            self.right.inorder()
-    def postorder(self):
-        if self.left:
-            self.left.postorder()
-        if self.right:
-            self.right.postorder()
-        print(self.data)
-    def bfs(self):
-        queue = Queue()
-        queue.put(self)
-        while not queue.empty():
-            currentnode = queue.get()
-            print(currentnode.data)
-            if currentnode.left:
-                queue.put(currentnode.left)
-            if currentnode.right:
-                queue.put(currentnode.right)
+            parent.left = None
 
-    def addRIGHT(self, newdata):
-        if self.right is None:
-            self.right = tree(newdata)
-        else:
-            newnode = tree(newdata)
-            newnode.right = self.right
-            self.right = newnode
-
-root= tree(0)
-root.addLEFT(1)
-root.addRIGHT(4)
-root.addLEFT(2)
-# print(root.left.data)
-# print(root.left.left.data)
-tree.preorder(root)
-print("============")
-tree.inorder(root)
-print("============")
-tree.postorder(root)
-print("============")
-tree.bfs(root)
+# Main program
+tree = BinaryTree()
+tree.insert(10)
+tree.insert(20)
+tree.insert(30)
+tree.insert(40)
+tree.insert(50)
+tree.insert(60)
+print("Before deletion:")
+tree.display()
+tree.delete(20)
+print("After deletion:")
+tree.display()
