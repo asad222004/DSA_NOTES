@@ -1085,3 +1085,103 @@ FINALS PREPARATION
 # CLL.printCLL()
 # CLL.delete()
 # CLL.printCLL()
+
+
+"""SEARCHING AND SORTING ALGORITHMS
+"""
+"""
+1. Comparison table
+Search algorithm|| Best case||Average case||Worst case
+Linear Search||O(1)||O(n)||O(n)
+Binary Search||O(1)||O(log n)||O(log n)
+"""
+
+"""• Root is the topmost node of the tree
+• Edge is the link between two nodes
+• Child is a node that has a parent node
+• Parent is a node that has an edge to a child node
+• Leaf is a node that does not have a child node in the tree
+• Height is the length of the longest path to a leaf
+• Depth is the length of the path to its root"""
+
+
+"""TREES"""
+
+# class tree:
+#     def __init__(self,data):
+#         self.data=data
+#         self.left=None
+#         self.right= None
+# root = tree(0)
+# root.left = tree(1)
+# root.right= tree(2)
+# print(root.data)
+# print(root.left.data)
+# print(root.right.data)
+
+
+from queue import Queue
+class tree:
+    def __init__(self, data):
+        self.data = data
+        self.left= None
+        self.right=None
+
+    def addLEFT(self,newdata):
+        if self.left is None:
+            self.left = tree(newdata)
+        else:
+            newnode= tree(newdata)
+            newnode.left = self.left
+            self.left = newnode
+    
+    def preorder(self):
+        print(self.data)
+        if self.left:
+            self.left.preorder()
+        if self.right:
+            self.right.preorder()
+    def inorder(self):
+        if self.left:
+            self.left.inorder()
+        print(self.data)
+        if self.right:
+            self.right.inorder()
+    def postorder(self):
+        if self.left:
+            self.left.postorder()
+        if self.right:
+            self.right.postorder()
+        print(self.data)
+    def bfs(self):
+        queue = Queue()
+        queue.put(self)
+        while not queue.empty():
+            currentnode = queue.get()
+            print(currentnode.data)
+            if currentnode.left:
+                queue.put(currentnode.left)
+            if currentnode.right:
+                queue.put(currentnode.right)
+
+    def addRIGHT(self, newdata):
+        if self.right is None:
+            self.right = tree(newdata)
+        else:
+            newnode = tree(newdata)
+            newnode.right = self.right
+            self.right = newnode
+
+root= tree(0)
+root.addLEFT(1)
+root.addRIGHT(4)
+root.addLEFT(2)
+# print(root.left.data)
+# print(root.left.left.data)
+tree.preorder(root)
+print("============")
+tree.inorder(root)
+print("============")
+tree.postorder(root)
+print("============")
+tree.bfs(root)
