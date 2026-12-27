@@ -1384,110 +1384,120 @@ Binary Search||O(1)||O(log n)||O(log n)
 # dll.printlist()
 
 
-class Node:
-    def __init__(self, data):
-        self.data = data
-        self.next = None
+# class Node:
+#     def __init__(self, data):
+#         self.data = data
+#         self.next = None
+# class LinkedList:
+#     def __init__(self):
+#         self.head = None
+#         self.tail = None
+#     # Traversal
+#     def printlist(self):
+#         current = self.head
 
+#         if current is None:
+#             print("List is empty")
+#             return
+#         while current:
+#             print(current.data, end=" -> ")
+#             current = current.next
+#         print("None")
+#     # Insert at beginning
+#     def push(self, newdata):
+#         newnode = Node(newdata)
+#         if self.head is None:
+#             self.head = newnode
+#             self.tail = newnode
+#             return
+#         newnode.next = self.head
+#         self.head = newnode
+#     # Insert at end
+#     def append(self, newdata):
+#         newnode = Node(newdata)
+#         if self.head is None:
+#             self.head = newnode
+#             self.tail = newnode
+#             return
+#         self.tail.next = newnode
+#         self.tail = newnode
+#     # Insert after a given node
+#     def insert(self, newdata, current):
+#         if current is None:
+#             print("Node does not exist")
+#             return
+#         newnode = Node(newdata)
+#         newnode.next = current.next
+#         current.next = newnode
+#         if current == self.tail:
+#             self.tail = newnode
+#     # Delete a node by value
+#     def delete(self, key):
+#         if self.head is None:
+#             print("List is empty")
+#             return
+#         current = self.head
+#         previous = None
+#         while current and current.data != key:
+#             previous = current
+#             current = current.next
+#         if current is None:
+#             print("Node does not exist")
+#             return
+#         if previous is None:
+#             self.head = current.next
+#         else:
+#             previous.next = current.next
+#         if current == self.tail:
+#             self.tail = previous
+#         if self.head is None:
+#             self.tail = None
 
-class LinkedList:
-    def __init__(self):
-        self.head = None
-        self.tail = None
+# # Creating linked list
+# ll = LinkedList()
+# ll.push(36)
+# ll.push(18)
+# ll.push(52)
+# ll.push(2)
+# ll.push(73)
+# ll.printlist()
+# ll.delete(18)
+# ll.printlist()
+# ll.insert(30,ll.head.next.next)
+# ll.printlist()
 
-    # Traversal
-    def printlist(self):
-        current = self.head
+# def binarysearch(targrt, arr):
+#     low = 0
+#     high = len(arr)-1
+#     while low <=high:
+#         mid = (low+high)//2
+#         if arr[mid]==targrt:
+#             return mid
+#         elif targrt<arr[mid]:
+#             high= mid-1
+#         else:
+#             low = mid+1
+#     return -1
 
-        if current is None:
-            print("List is empty")
-            return
+"""selection sort"""
+# arr = [5, 3, 8, 2, 1]
+# n = len(arr)
+# for i in range(n-1):
+#     min_index = i
+#     for j in range(i+1, n):
+#         if arr[j] < arr[min_index]:
+#             min_index = j
+#     arr[i], arr[min_index] = arr[min_index], arr[i]
+# print(arr)
 
-        while current:
-            print(current.data, end=" -> ")
-            current = current.next
-        print("None")
-
-    # Insert at beginning
-    def push(self, newdata):
-        newnode = Node(newdata)
-
-        if self.head is None:
-            self.head = newnode
-            self.tail = newnode
-            return
-
-        newnode.next = self.head
-        self.head = newnode
-
-    # Insert at end
-    def append(self, newdata):
-        newnode = Node(newdata)
-
-        if self.head is None:
-            self.head = newnode
-            self.tail = newnode
-            return
-
-        self.tail.next = newnode
-        self.tail = newnode
-
-    # Insert after a given node
-    def insert(self, newdata, current):
-        if current is None:
-            print("Node does not exist")
-            return
-
-        newnode = Node(newdata)
-
-        newnode.next = current.next
-        current.next = newnode
-
-        if current == self.tail:
-            self.tail = newnode
-
-    # Delete a node by value
-    def delete(self, key):
-        if self.head is None:
-            print("List is empty")
-            return
-
-        current = self.head
-        previous = None
-
-        while current and current.data != key:
-            previous = current
-            current = current.next
-
-        if current is None:
-            print("Node does not exist")
-            return
-
-        if previous is None:
-            self.head = current.next
-        else:
-            previous.next = current.next
-
-        if current == self.tail:
-            self.tail = previous
-
-        if self.head is None:
-            self.tail = None
-
-
-# Creating linked list
-ll = LinkedList()
-
-ll.push(36)
-ll.push(18)
-ll.push(52)
-ll.push(2)
-ll.push(73)
-ll.printlist()
-
-ll.delete(18)
-
-ll.printlist()
-ll.insert(30,ll.head.next.next)
-
-ll.printlist()
+"""insertion sort"""
+# arr = [5, 3, 8, 2, 1]
+# n = len(arr)
+# for i in range(1, n):
+#     key = arr[i]
+#     j = i - 1
+#     while j >= 0 and arr[j] > key:
+#         arr[j+1] = arr[j]
+#         j = j - 1
+#     arr[j+1] = key
+# print(arr)
