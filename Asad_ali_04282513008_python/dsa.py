@@ -1187,97 +1187,307 @@ Binary Search||O(1)||O(log n)||O(log n)
 # tree.bfs(root)
 
 
+# class Node:
+#     def __init__(self, data):
+#         self.data = data
+#         self.left = None
+#         self.right = None
+
+# class BinaryTree:
+#     def __init__(self):
+#         self.root = None
+#     # Insert nodes level by level
+#     def insert(self, data):
+#         new_node = Node(data)
+#         if self.root is None:
+#             self.root = new_node
+#             return
+#         queue = [self.root]
+#         while queue:
+#             current = queue.pop(0)
+#             if current.left is None:
+#                 current.left = new_node
+#                 return
+#             else:
+#                 queue.append(current.left)
+
+#             if current.right is None:
+#                 current.right = new_node
+#                 return
+#             else:
+#                 queue.append(current.right)
+
+#     # Display tree in level order
+#     def display(self):
+#         if self.root is None:
+#             print("Tree is empty")
+#             return
+#         queue = [self.root]
+#         while queue:
+#             current = queue.pop(0)
+#             print(current.data, end=" ")
+#             if current.left:
+#                 queue.append(current.left)
+#             if current.right:
+#                 queue.append(current.right)
+#         print()
+
+#     # Delete a node from normal Binary Tree
+#     def delete(self, value):
+#         if self.root is None:
+#             print("Tree is empty")
+#             return
+#         queue = [self.root]
+#         target = None
+#         deepest = None
+#         parent = None
+#         while queue:
+#             current = queue.pop(0)
+#             if current.data == value:
+#                 target = current
+#             if current.left:
+#                 parent = current
+#                 deepest = current.left
+#                 queue.append(current.left)
+#             if current.right:
+#                 parent = current
+#                 deepest = current.right
+#                 queue.append(current.right)
+#         if target is None:
+#             print("Value not found")
+#             return
+#         # If only root exists
+#         if deepest is None:
+#             self.root = None
+#             return
+#         # Replace target data with deepest node data
+#         target.data = deepest.data
+#         # Delete deepest node from its original position
+#         if parent.right == deepest:
+#             parent.right = None
+#         else:
+#             parent.left = None
+
+# # Main program
+# tree = BinaryTree()
+# tree.insert(10)
+# tree.insert(20)
+# tree.insert(30)
+# tree.insert(40)
+# tree.insert(50)
+# tree.insert(60)
+# print("Before deletion:")
+# tree.display()
+# tree.delete(20)
+# print("After deletion:")
+# tree.display()
+
+"""past papers question"""
+# class Node:
+#     def __init__(self,data):
+#         self.data= data
+#         self.next = None
+#         self.prev = None
+# class Dlinkedl:
+#     def __init__(self):
+#         self.head= None
+#         self.tail=None
+#     def printlist(self):
+#         if self.head is None:
+#             print("list is empty")
+#             return
+#         current = self.head
+#         while current:
+#             print(current.data)
+#             current=current.next
+#     def push(self, newdata):
+#         newnode = Node(newdata)
+#         if self.head is None:
+#             self.head = newnode
+#             self.tail = newnode
+#             return
+#         self.head.prev = newnode
+#         newnode.next = self.head
+#         self.head = newnode
+#     def append(self,newdata):
+#         newnode = Node(newdata)
+#         if self.head is None:
+#             self.head = newnode
+#             self.tail = newnode
+#             return
+#         self.tail.next= newnode
+       
+#         newnode.prev = self.tail
+#         self.tail=newnode 
+#     def insert(self, newdata, current):
+#         if current is None:
+#             print("no such node exists")
+#             return
+#         newnode= Node(newdata)
+#         if self.head is None:
+#             self.head= newnode
+#             self.tail=newnode
+#             return
+#         if current.prev is None:
+#             newnode.next = self.head
+#             self.head.prev= newnode
+#             self.head=newnode
+#             return
+#         if current.next is None:
+#             self.tail.next= newnode
+#             newnode.prev = self.tail
+#             self.tail= newnode
+#             return
+#         current.next.prev=newnode
+#         newnode.prev=current
+#         newnode.next=current.next
+#         current.next=newnode
+            
+        
+#     def delete(self,node):
+#         if self.head is None:
+#             print("the list is empty")
+#             return
+#         if node == self.head and node == self.tail:
+#             self.head = None
+#             self.tail=None
+#             return
+#         if node is None:
+#             print("no such node exists")
+#             return
+#         if node.prev is None:
+#             self.head=self.head.next
+#             self.head.prev=None
+#             return
+#         if node.next is None:
+#             self.tail=self.tail.prev
+#             self.tail.next=None
+#             return
+#         node.prev.next=node.next
+#         node.next.prev=node.prev
+
+
+
+
+# dll=Dlinkedl()
+
+# dll.push(19)
+# dll.push(2)
+# dll.push(35)
+# dll.push(91)
+# dll.push(43)
+# dll.push(16)
+# dll.push(24)
+# dll.push(7)
+# dll.push(80)
+# dll.append(72)
+# dll.printlist()
+
+
 class Node:
     def __init__(self, data):
         self.data = data
-        self.left = None
-        self.right = None
+        self.next = None
 
-class BinaryTree:
+
+class LinkedList:
     def __init__(self):
-        self.root = None
-    # Insert nodes level by level
-    def insert(self, data):
-        new_node = Node(data)
-        if self.root is None:
-            self.root = new_node
-            return
-        queue = [self.root]
-        while queue:
-            current = queue.pop(0)
-            if current.left is None:
-                current.left = new_node
-                return
-            else:
-                queue.append(current.left)
+        self.head = None
+        self.tail = None
 
-            if current.right is None:
-                current.right = new_node
-                return
-            else:
-                queue.append(current.right)
+    # Traversal
+    def printlist(self):
+        current = self.head
 
-    # Display tree in level order
-    def display(self):
-        if self.root is None:
-            print("Tree is empty")
+        if current is None:
+            print("List is empty")
             return
-        queue = [self.root]
-        while queue:
-            current = queue.pop(0)
-            print(current.data, end=" ")
-            if current.left:
-                queue.append(current.left)
-            if current.right:
-                queue.append(current.right)
-        print()
 
-    # Delete a node from normal Binary Tree
-    def delete(self, value):
-        if self.root is None:
-            print("Tree is empty")
+        while current:
+            print(current.data, end=" -> ")
+            current = current.next
+        print("None")
+
+    # Insert at beginning
+    def push(self, newdata):
+        newnode = Node(newdata)
+
+        if self.head is None:
+            self.head = newnode
+            self.tail = newnode
             return
-        queue = [self.root]
-        target = None
-        deepest = None
-        parent = None
-        while queue:
-            current = queue.pop(0)
-            if current.data == value:
-                target = current
-            if current.left:
-                parent = current
-                deepest = current.left
-                queue.append(current.left)
-            if current.right:
-                parent = current
-                deepest = current.right
-                queue.append(current.right)
-        if target is None:
-            print("Value not found")
+
+        newnode.next = self.head
+        self.head = newnode
+
+    # Insert at end
+    def append(self, newdata):
+        newnode = Node(newdata)
+
+        if self.head is None:
+            self.head = newnode
+            self.tail = newnode
             return
-        # If only root exists
-        if deepest is None:
-            self.root = None
+
+        self.tail.next = newnode
+        self.tail = newnode
+
+    # Insert after a given node
+    def insert(self, newdata, current):
+        if current is None:
+            print("Node does not exist")
             return
-        # Replace target data with deepest node data
-        target.data = deepest.data
-        # Delete deepest node from its original position
-        if parent.right == deepest:
-            parent.right = None
+
+        newnode = Node(newdata)
+
+        newnode.next = current.next
+        current.next = newnode
+
+        if current == self.tail:
+            self.tail = newnode
+
+    # Delete a node by value
+    def delete(self, key):
+        if self.head is None:
+            print("List is empty")
+            return
+
+        current = self.head
+        previous = None
+
+        while current and current.data != key:
+            previous = current
+            current = current.next
+
+        if current is None:
+            print("Node does not exist")
+            return
+
+        if previous is None:
+            self.head = current.next
         else:
-            parent.left = None
+            previous.next = current.next
 
-# Main program
-tree = BinaryTree()
-tree.insert(10)
-tree.insert(20)
-tree.insert(30)
-tree.insert(40)
-tree.insert(50)
-tree.insert(60)
-print("Before deletion:")
-tree.display()
-tree.delete(20)
-print("After deletion:")
-tree.display()
+        if current == self.tail:
+            self.tail = previous
+
+        if self.head is None:
+            self.tail = None
+
+
+# Creating linked list
+ll = LinkedList()
+
+ll.push(36)
+ll.push(18)
+ll.push(52)
+ll.push(2)
+ll.push(73)
+ll.printlist()
+
+ll.delete(18)
+
+ll.printlist()
+ll.insert(30,ll.head.next.next)
+
+ll.printlist()
